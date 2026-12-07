@@ -1,0 +1,48 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment and local secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.pfx
+*.keystore
+!mobile/android/app/debug.keystore
+
+# JavaScript / Expo output
+dist/
+**/dist/
+.expo/
+**/.expo/
+mobile/dist-export/
+coverage/
+*.log
+
+# Desktop packages and generated bundles
+desktop/dist-main/
+desktop/dist-renderer/
+desktop/release/
+
+# Android generated output
+mobile/android/.gradle/
+mobile/android/.kotlin/
+mobile/android/build/
+mobile/android/app/build/
+mobile/android/local.properties
+
+# Release binaries belong in GitHub Releases
+*.apk
+*.aab
+*.ipa
+*.exe
+*.blockmap
+
+# Editors / operating systems
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+

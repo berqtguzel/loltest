@@ -1,0 +1,13 @@
+{
+  "name": "lol-ready-companion",
+  "private": true,
+  "version": "0.1.0",
+  "workspaces": ["agent", "mobile", "desktop"],
+  "scripts": {
+    "agent": "npm run dev -w agent",
+    "mobile": "npm run start -w mobile",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "npm run test -w agent"
+  }
+}
