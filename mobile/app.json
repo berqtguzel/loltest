@@ -6,6 +6,16 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
+    "ios": {
+      "bundleIdentifier": "app.readylink.companion",
+      "supportsTablet": false,
+      "infoPlist": {
+        "ITSAppUsesNonExemptEncryption": false,
+        "NSLocalNetworkUsageDescription": "ReadyLink, aynı ağdaki ReadyLink masaüstü uygulamasını bulmak ve ona bağlanmak için yerel ağ erişimi kullanır.",
+        "NSBonjourServices": ["_readylink._tcp"],
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true }
+      }
+    },
     "android": {
       "package": "app.readylink.companion",
       "versionCode": 1,
