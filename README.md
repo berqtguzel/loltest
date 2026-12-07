@@ -12,6 +12,7 @@ Bu proje tek bir npm workspaces monoreposudur:
 - `desktop`: Windows Electron uygulaması ve kurulum paketi yapılandırması
 - `mobile`: Expo/React Native Android uygulaması ve native Android projesi
 - `docs`: gizlilik ve yayın kontrol belgeleri
+- `website`: kullanıcılara yönelik statik tanıtım sitesi ve gizlilik politikası sayfası (derleme gerektirmez; herhangi bir statik barındırmaya olduğu gibi yüklenir)
 
 Kaynak kod Git reposunda tutulur. Boyutu büyük ve imzalanabilir çıktılar olan APK, AAB ve Windows installer dosyaları commit edilmez; sürüm oluşturulduğunda GitHub Releases varlığı olarak yüklenir. Her push ve pull request'te `.github/workflows/ci.yml` TypeScript, lint, test ve masaüstü derlemelerini çalıştırır.
 

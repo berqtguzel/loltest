@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReadyLink Companion · Maçı telefondan kabul et</title>
+<meta name="description" content="ReadyLink, Windows'taki League of Legends istemcisini aynı Wi-Fi ağındaki telefonuna bağlar: hazır kontrolünü kabul et, şampiyon seçimini telefondan yönet.">
+<meta name="theme-color" content="#070b14">
+<link rel="icon" type="image/png" href="assets/icon-256.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:title" content="ReadyLink Companion">
+<meta property="og:description" content="Sıra bulunduğunda maçı telefonundan kabul et.">
+<meta property="og:image" content="assets/icon-256.png">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: product landing page, confident and calm, for players
+   IDEA the app's own night-blue control panel: the PC and the phone talking over home Wi-Fi
+   PICTURE a desk scene: Windows window with the pairing key, a phone showing "Maç bulundu" with the gold accept button, a signal arc between them
+   COLOUR the app's palette fixed: night #070b14, panel #0e1622, teal #58d8d8, gold #e1b94f
+   TYPE Sora 700/800 display + Inter text
+   LAYOUT laptop: title + actions in a top band, scene full width under it; phone: title, scene, buttons, then steps stacked */
+:root{color-scheme:dark;--bg:#070b14;--panel:#0e1622;--panel2:#121c2b;--line:#223045;--ink:#eef2f8;--mute:#93a1b5;--teal:#58d8d8;--gold:#e1b94f;--goldd:#a9822d}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--teal)}
+img,svg{max-width:100%}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,56px);font-weight:800}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(40px,6vw,88px);padding-inline:max(5vw,16px)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.brand{display:flex;align-items:center;gap:10px;font:700 18px Sora,sans-serif;color:var(--ink);text-decoration:none;margin-right:auto}
+.logo{width:34px;height:34px;border-radius:10px;border:1px solid #2b5f63;display:block}
+.links{display:flex;gap:18px;flex-wrap:wrap}
+.links a{color:var(--mute);text-decoration:none;font-size:15px}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:14px;font-weight:700;text-decoration:none;border:1px solid transparent;white-space:nowrap}
+.btn.gold{background:var(--gold);color:#15140e}
+.btn.gold:hover{background:#ecc760}
+.btn.ghost{border-color:var(--line);color:var(--ink);background:var(--panel)}
+.btn.ghost:hover{border-color:var(--teal)}
+.btn:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.hero{background:radial-gradient(120% 80% at 80% 0%,#10303a 0%,transparent 55%),var(--bg);padding-bottom:0}
+.top{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:end}
+.lead{font-size:18px;color:var(--mute);max-width:36em;margin-top:16px}
+.cta{display:flex;gap:12px;flex-wrap:wrap;justify-content:flex-end}
+.plat{color:var(--mute);font-size:14px;margin-top:12px;text-align:right}
+.scene{position:relative;margin-top:36px;height:clamp(360px,42vw,520px)}
+.scene>svg{position:absolute;inset:0;width:100%;height:100%}
+.signal{animation:pulse 2.4s ease-out infinite;transform-origin:center}
+.signal:nth-of-type(2){animation-delay:.8s}.signal:nth-of-type(3){animation-delay:1.6s}
+@keyframes pulse{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.signal{animation:none;opacity:.8}html{scroll-behavior:auto}}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px;display:grid;gap:12px;align-content:start}
+.num{width:40px;height:40px;border-radius:12px;background:#2d2514;color:var(--gold);font:800 18px Sora,sans-serif;display:grid;place-items:center}
+.step p,.feat p,.faq p,.sec p{color:var(--mute)}
+.mini{background:#0a111c;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:14px}
+.key{font:700 20px ui-monospace,Menlo,monospace;color:var(--gold);letter-spacing:.08em}
+.kbd{display:inline-block;background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:0 7px;font-size:14px;color:var(--ink)}
+.feats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:32px}
+.feat{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px}
+.ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:#0c2228;border:1px solid #1f4a4e}
+.ic.g{background:#2d2514;border-color:#5b4620}
+.sub{color:var(--mute);max-width:42em;margin-top:12px}
+.alt{background:#0a101b;border-block:1px solid var(--line)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:40px;align-items:start}
+.faq details{border-bottom:1px solid var(--line);padding:16px 0}
+.faq summary{cursor:pointer;font-weight:600;font-size:17px;list-style:none;display:flex;justify-content:space-between;gap:16px;min-height:28px}
+.faq summary::after{content:"+";color:var(--teal);font-size:22px;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:10px}
+.sec ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:12px}
+.sec li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px;color:var(--mute)}
+.sec li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--teal);margin-top:8px}
+.final{background:var(--gold);color:#15140e}
+.final .wrap{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.final p{margin-top:8px;max-width:40em}
+.final .btn{background:#15140e;color:var(--gold)}
+.dl{display:flex;gap:12px;flex-wrap:wrap}
+footer{padding:32px max(5vw,16px);color:var(--mute);font-size:14px}
+footer .wrap{display:grid;gap:10px}
+@media(max-width:900px){.top{grid-template-columns:minmax(0,1fr)}.cta{justify-content:flex-start}.plat{text-align:left}.two{grid-template-columns:minmax(0,1fr)}.feats{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:720px){.steps{grid-template-columns:minmax(0,1fr)}.links{display:none}.scene{height:440px;margin-top:24px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="brand" href="#top"><img class="logo" src="assets/icon-256.png" alt="" width="34" height="34">ReadyLink</a>
+  <div class="links"><a href="#nasil">Nasıl çalışır</a><a href="#ozellikler">Özellikler</a><a href="#sorunlar">Sorun giderme</a><a href="#guvenlik">Güvenlik</a></div>
+  <a class="btn gold" href="#indir">İndir</a>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>Sıra bulunduğunda telefonundan kabul et</h1>
+      <p class="lead">ReadyLink, Windows bilgisayarındaki League of Legends istemcisini aynı Wi‑Fi ağındaki telefonuna bağlar. Mutfaktayken hazır kontrolünü kaçırma, şampiyon seçimini koltuktan yönet.</p>
+    </div>
+    <div>
+      <div class="cta"><a class="btn gold" href="#indir">Hemen başla <span aria-hidden="true">→</span></a><a class="btn ghost" href="#nasil">Kurulum adımları</a></div>
+      <p class="plat">Windows 10/11 · Android · iOS (TestFlight)</p>
+    </div>
+  </div>
+  <div class="scene" role="img" aria-label="Windows bilgisayardaki ReadyLink penceresi eşleştirme anahtarını gösteriyor, telefon aynı Wi-Fi üzerinden maç bulundu ekranını ve kabul et düğmesini gösteriyor">
+    <svg id="sceneSvg" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="desk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#132032"/><stop offset="1" stop-color="#070b14"/></linearGradient>
+        <linearGradient id="scr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0f1a29"/><stop offset="1" stop-color="#0a111c"/></linearGradient>
+        <linearGradient id="ph" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2a3444"/><stop offset="1" stop-color="#121822"/></linearGradient>
+        <linearGradient id="pend" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2110"/><stop offset="1" stop-color="#1a150b"/></linearGradient>
+      </defs>
+      <rect x="0" y="440" width="1200" height="80" fill="url(#desk)"/>
+      <!-- monitor -->
+      <ellipse cx="420" cy="452" rx="250" ry="14" fill="#03060b" opacity=".7"/>
+      <rect x="390" y="388" width="60" height="58" fill="#1a2433"/><rect x="390" y="388" width="14" height="58" fill="#243246"/>
+      <rect x="320" y="440" width="200" height="14" rx="7" fill="#1e2a3b"/>
+      <rect x="110" y="40" width="620" height="360" rx="18" fill="#1a2433"/>
+      <rect x="110" y="40" width="620" height="6" rx="3" fill="#33445c"/>
+      <rect x="126" y="56" width="588" height="328" rx="8" fill="url(#scr)"/>
+      <!-- desktop app window -->
+      <g transform="translate(150 78)">
+        <rect width="540" height="286" rx="14" fill="#0d131d" stroke="#223045"/>
+        <rect x="20" y="18" width="30" height="30" rx="9" fill="#0c2228" stroke="#2b5f63"/><text x="35" y="39" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="16" fill="#58d8d8">R</text>
+        <text x="62" y="38" font-family="Sora,sans-serif" font-weight="700" font-size="17" fill="#eef2f8">ReadyLink</text>
+        <circle cx="514" cy="33" r="6" fill="#4fd69c"/>
+        <rect x="20" y="64" width="500" height="70" rx="12" fill="#121c2b"/>
+        <text x="38" y="92" font-family="Inter,sans-serif" font-size="13" fill="#93a1b5">League istemcisi</text>
+        <text x="38" y="118" font-family="Sora,sans-serif" font-weight="700" font-size="20" fill="#eef2f8">Bağlandı · Maç aranıyor</text>
+        <rect x="20" y="146" width="500" height="80" rx="12" fill="#121c2b"/>
+        <text x="38" y="172" font-family="Inter,sans-serif" font-size="13" fill="#93a1b5">Eşleştirme anahtarı · telefonda yalnızca bunu gir</text>
+        <text x="38" y="208" font-family="ui-monospace,Menlo,monospace" font-weight="700" font-size="26" letter-spacing="3" fill="#e1b94f">K7Q4-29MX</text>
+        <text x="502" y="208" text-anchor="end" font-family="Inter,sans-serif" font-size="13" fill="#58d8d8">1 telefon bağlı</text>
+        <rect x="20" y="238" width="240" height="34" rx="10" fill="#121c2b"/><text x="36" y="260" font-family="Inter,sans-serif" font-size="13" fill="#c9d2df">Otomatik kabul</text><rect x="210" y="246" width="36" height="18" rx="9" fill="#2a3444"/><circle cx="219" cy="255" r="7" fill="#93a1b5"/>
+        <rect x="280" y="238" width="240" height="34" rx="10" fill="#121c2b"/><text x="296" y="260" font-family="Inter,sans-serif" font-size="13" fill="#c9d2df">Windows ile başlat</text><rect x="470" y="246" width="36" height="18" rx="9" fill="#1f5a5c"/><circle cx="497" cy="255" r="7" fill="#58d8d8"/>
+      </g>
+      <!-- wifi arcs -->
+      <g fill="none" stroke="#58d8d8" stroke-width="5" stroke-linecap="round">
+        <path class="signal" d="M792 220 q24 -26 48 0"/>
+        <path class="signal" d="M776 200 q40 -46 80 0"/>
+        <path class="signal" d="M760 180 q56 -66 112 0"/>
+      </g>
+      <circle cx="816" cy="236" r="7" fill="#58d8d8"/>
+      <text x="816" y="272" text-anchor="middle" font-family="Inter,sans-serif" font-size="15" fill="#93a1b5">aynı Wi‑Fi</text>
+      <!-- phone -->
+      <ellipse cx="1000" cy="452" rx="120" ry="10" fill="#03060b" opacity=".7"/>
+      <g transform="rotate(-4 1000 250)">
+        <rect x="890" y="30" width="220" height="420" rx="34" fill="url(#ph)"/>
+        <rect x="890" y="30" width="6" height="420" rx="3" fill="#3b4759"/>
+        <rect x="902" y="42" width="196" height="396" rx="26" fill="#070b14"/>
+        <rect x="966" y="52" width="68" height="18" rx="9" fill="#000"/>
+        <text x="920" y="104" font-family="Sora,sans-serif" font-weight="700" font-size="15" fill="#eef2f8">ReadyLink</text>
+        <rect x="1036" y="90" width="50" height="20" rx="10" fill="#0c2228" stroke="#1f4a4e"/><text x="1061" y="104" text-anchor="middle" font-family="Inter,sans-serif" font-size="10" fill="#58d8d8">Bağlı</text>
+        <rect x="914" y="124" width="172" height="190" rx="18" fill="url(#pend)" stroke="#8c6d2b"/>
+        <rect x="928" y="140" width="38" height="38" rx="11" fill="#403013" stroke="#a9822d"/><text x="947" y="167" text-anchor="middle" font-family="Sora,sans-serif" font-weight="800" font-size="20" fill="#e1b94f">!</text>
+        <text x="928" y="208" font-family="Inter,sans-serif" font-size="11" fill="#e8bd58">Hazır kontrolü aktif</text>
+        <text x="928" y="236" font-family="Sora,sans-serif" font-weight="800" font-size="22" fill="#f5f7fb">Maç bulundu</text>
+        <rect x="928" y="258" width="144" height="40" rx="11" fill="#e1b94f"/><text x="942" y="283" font-family="Inter,sans-serif" font-weight="800" font-size="12" fill="#15140e">MAÇI KABUL ET</text><text x="1060" y="285" text-anchor="end" font-family="Inter,sans-serif" font-size="18" fill="#15140e">›</text>
+        <rect x="914" y="328" width="172" height="46" rx="14" fill="#0c121c" stroke="#202c3d"/><rect x="926" y="338" width="26" height="26" rx="8" fill="#2d2514"/><path d="M941 342 l-7 11 h5 l-2 8 8 -12 h-5z" fill="#e2b957"/><text x="960" y="356" font-family="Inter,sans-serif" font-weight="700" font-size="12" fill="#e9edf4">Otomatik kabul</text>
+        <rect x="914" y="384" width="80" height="38" rx="12" fill="#0c121c" stroke="#202c3d"/><text x="926" y="408" font-family="Inter,sans-serif" font-size="11" fill="#93a1b5">PC bağlı</text>
+        <rect x="1006" y="384" width="80" height="38" rx="12" fill="#0c121c" stroke="#202c3d"/><text x="1018" y="408" font-family="Inter,sans-serif" font-size="11" fill="#93a1b5">Lobi</text>
+      </g>
+    </svg>
+  </div>
+</div></header>
+
+<section class="band" id="nasil"><div class="wrap">
+  <h2>Üç adımda kurulum</h2>
+  <p class="sub">Bir kez eşleştir, sonra her oyunda telefon hazır olsun. İnternet ya da hesap gerekmez; iki cihaz evdeki aynı ağda konuşur.</p>
+  <div class="steps">
+    <div class="step">
+      <span class="num">1</span>
+      <h3>Windows uygulamasını kur</h3>
+      <p>ReadyLink'i bilgisayarına kurup aç. League istemcisi açıldığında kendiliğinden bağlanır. Güvenlik Duvarı sorarsa yalnızca <b>Özel ağlar</b> seçeneğine izin ver.</p>
+      <div class="mini">League istemcisi: <b style="color:var(--ink)">Bağlandı</b></div>
+    </div>
+    <div class="step">
+      <span class="num">2</span>
+      <h3>Telefonda anahtarı gir</h3>
+      <p>Telefonu bilgisayarla aynı Wi‑Fi'a bağla, ReadyLink'i aç. Uygulama bilgisayarı kendisi bulur; sen yalnızca Windows penceresindeki eşleştirme anahtarını yazıp <b>Güvenli bağlan</b>'a dokun.</p>
+      <div class="mini">Eşleştirme anahtarı<br><span class="key">K7Q4-29MX</span></div>
+    </div>
+    <div class="step">
+      <span class="num">3</span>
+      <h3>Maçı telefondan kabul et</h3>
+      <p>Sıraya gir. Maç bulunduğunda telefon titrer ve ekranda <b>Maçı kabul et</b> düğmesi çıkar. İstersen otomatik kabulü açıp hiç dokunmadan geç.</p>
+      <div class="mini" style="background:#221b0f;border-color:#8c6d2b;color:#e8bd58">Maç bulundu · Maçı kabul et ›</div>
+    </div>
+  </div>
+  <p class="sub" style="font-size:14px">Görsellerdeki anahtar örnektir; senin anahtarın Windows uygulaması her açıldığında yeniden üretilir.</p>
+</div></section>
+
+<section class="band alt" id="ozellikler"><div class="wrap">
+  <h2>Telefonundan neler yapabilirsin</h2>
+  <div class="feats">
+    <div class="feat"><div class="ic g"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#e1b94f" stroke-width="2.2" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg></div><div><h3>Hazır kontrolünü kabul et</h3><p>Maç bulunduğunda uyarı ve titreşimle haber verir, tek dokunuşla kabul edersin. Süresi geçmiş bir kontrolü yanlışlıkla kabul etmez.</p></div></div>
+    <div class="feat"><div class="ic g"><svg width="28" height="28" viewBox="0 0 24 24" fill="#e1b94f"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div><div><h3>Otomatik kabul</h3><p>Açtığında yeni maçları bilgisayar kendisi kabul eder; telefon kapansa da Windows uygulaması çalıştığı sürece ayar korunur. Güvenlik için her başlangıçta kapalı gelir.</p></div></div>
+    <div class="feat"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#58d8d8" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></div><div><h3>Draft Merkezi</h3><p>Şampiyon seçiminde sıra sana geldiğinde pick ve ban yap, kayıtlı rün sayfanı ve sihirdar büyülerini seç, sahip olduğun skinler arasından birini belirle.</p></div></div>
+    <div class="feat"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#58d8d8" stroke-width="2" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5.5 12.5a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0"/><circle cx="12" cy="19.5" r="1.3" fill="#58d8d8"/></svg></div><div><h3>IP yazmadan bağlantı</h3><p>Bilgisayar kendini yerel ağda duyurur, telefon onu adres girmeden bulur. Bulamazsa bilgisayarın adresini elle girebilirsin.</p></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="sorunlar"><div class="wrap two">
+  <div>
+    <h2>Bağlanamıyorsan</h2>
+    <p class="sub">Sorunların neredeyse hepsi ağdan kaynaklanır. Bu listeyi sırayla dene.</p>
+  </div>
+  <div class="faq">
+    <details open><summary>Telefon bilgisayarı otomatik bulamıyor</summary><p>İki cihazın aynı Wi‑Fi ağında olduğundan emin ol; misafir ağı veya mobil veri çalışmaz. Bazı modemlerdeki “istemci yalıtımı” (AP isolation) cihazların birbirini görmesini engeller. Bu durumda uygulamada <b>PC otomatik bulunamadı mı?</b> bağlantısına dokunup Windows penceresindeki adresi gir, örneğin <span class="kbd">192.168.1.20:3210</span>.</p></details>
+    <details><summary>iPhone'da hiçbir şey bulunamıyor</summary><p>İlk açılışta çıkan “Yerel ağ” iznine onay vermen gerekir. Daha önce reddettiysen Ayarlar › Gizlilik ve Güvenlik › Yerel Ağ bölümünden ReadyLink'i aç.</p></details>
+    <details><summary>Anahtar doğru ama bağlanmıyor</summary><p>Anahtar Windows uygulaması her açıldığında yenilenir. Bilgisayarı yeniden başlattıysan penceredeki güncel anahtarı gir. Windows Güvenlik Duvarı'nda ReadyLink için <b>Özel ağlar</b> izninin açık olduğunu kontrol et.</p></details>
+    <details><summary>Windows uygulaması League'i görmüyor</summary><p>League istemcisini aç ve giriş yap; ReadyLink kendiliğinden bağlanır. Oyun standart dışı bir klasöre kuruluysa ve yine de bağlanmıyorsa League'i yeniden başlatmayı dene.</p></details>
+    <details><summary>Port 3210 kullanımda</summary><p>Sorun değil. Uygulama 3210 doluysa 3211 ile 3219 arasındaki ilk boş porta kendiliğinden geçer; otomatik bulma bunu bilir. Elle bağlanırken penceredeki portu kullan.</p></details>
+  </div>
+</div></section>
+
+<section class="band alt" id="guvenlik"><div class="wrap two">
+  <div>
+    <h2>Verilerin evinden çıkmaz</h2>
+    <p class="sub">Telefon ve bilgisayar doğrudan, yalnızca senin yerel ağında konuşur. Arada bir ReadyLink sunucusu yok.</p>
+  </div>
+  <div class="sec"><ul>
+    <li>Hesap açman gerekmez; Riot hesap bilgilerin, LCU parolan, maç geçmişin ya da kullanım analitiği bir sunucuya gönderilmez. Reklam veya izleme kodu yoktur.</li>
+    <li>Her istek eşleştirme anahtarıyla doğrulanır. Anahtar ve League bağlantı bilgileri ağ duyurusunda yayınlanmaz; anahtar telefonda güvenli depolamada saklanır.</li>
+    <li>Uygulama oyun belleğini okumaz ve oyun içinde bir şey kontrol etmez. Yalnızca kabul, otomatik kabul ve kendi şampiyon seçimi işlemlerine izin verilir.</li>
+    <li>Bağlantı şifresiz yerel HTTP kullanır: yalnızca güvendiğin ev ağında kullan ve portu internete açma (port yönlendirme yapma).</li>
+  </ul></div>
+</div></section>
+
+<section class="band final" id="indir"><div class="wrap">
+  <div>
+    <h2>Bir sonraki sırayı kaçırma</h2>
+    <p>Windows kurulum dosyası ve Android APK GitHub sürüm sayfasında. iOS sürümü şimdilik TestFlight daveti ile dağıtılıyor.</p>
+  </div>
+  <div class="dl">
+    <a class="btn" href="https://github.com/berqtguzel/loltest/releases">Windows ve Android'i indir <span aria-hidden="true">→</span></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <p>ReadyLink Companion · sürüm 0.2.0 · <a href="gizlilik.html">Gizlilik politikası</a></p>
+  <p>ReadyLink Companion isn't endorsed by Riot Games and doesn't reflect the views or opinions of Riot Games or anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated properties are trademarks or registered trademarks of Riot Games, Inc.</p>
+  <p>Riot Games, League Client API'yi üçüncü taraf uygulamalar için resmi olarak desteklemez; istemci güncellemeleri bazı özellikleri geçici olarak bozabilir.</p>
+</div></footer>
+<script>
+{
+  const svg = document.getElementById('sceneSvg');
+  const fit = () => svg.setAttribute('viewBox', window.innerWidth < 720 ? '740 10 440 500' : '0 0 1200 520');
+  fit();
+  window.addEventListener('resize', fit);
+}
+</script>
+</body>
+</html>
